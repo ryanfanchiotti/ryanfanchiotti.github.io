@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Ryan’s page</title>
   <style>
-code{white-space: pre-wrap;}
+
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
 ul.task-list[class]{list-style: none;}
@@ -19,7 +23,6 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1.6em;
 vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 
 html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
@@ -411,9 +414,12 @@ and it does this by replacing rustc with Clippy when
 <code>make CLIPPY=1</code> is run, since Clippy is a rustc driver and
 accepts the same flags.</p>
 <p>Flux is also a rustc driver, but it doesn’t emit binaries like Clippy
-does, so we can’t directly replace rustc. A pretty simple hack to get
-around this is to just run Flux before rustc if a flag is set. I
-modified Kbuild to run Flux when <code>FLUX=1</code> is set.</p>
+does (note from the future: this actually isn’t true! It can emit
+binaries, with a hidden flag. The rest of this tutorial may still be
+useful for setting up tools that don’t though), so we can’t directly
+replace rustc. A pretty simple hack to get around this is to just run
+Flux before rustc if a flag is set. I modified Kbuild to run Flux when
+<code>FLUX=1</code> is set.</p>
 <p>To get specs for Rust’s core from <code>flux_core</code> working, I
 needed a sysroot for Flux with it that matched the kernel build, which
 disables hardware floating point operations. This is a bit of a chore,

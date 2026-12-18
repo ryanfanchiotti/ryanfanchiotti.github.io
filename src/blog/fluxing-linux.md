@@ -17,7 +17,7 @@ I then tried compiling a driver alone with `make drivers/android/binder/`. Note 
 
 Kbuild has support for running [Clippy](https://doc.rust-lang.org/clippy/) on kernel drivers, and it does this by replacing rustc with Clippy when `make CLIPPY=1` is run, since Clippy is a rustc driver and accepts the same flags.
 
-Flux is also a rustc driver, but it doesn't emit binaries like Clippy does, so we can't directly replace rustc. A pretty simple hack to get around this is to just run Flux before rustc if a flag is set. I modified Kbuild to run Flux when `FLUX=1` is set.
+Flux is also a rustc driver, but it doesn't emit binaries like Clippy does (note from the future: this actually isn't true! It can emit binaries, with a hidden flag. The rest of this tutorial may still be useful for setting up tools that don't though), so we can't directly replace rustc. A pretty simple hack to get around this is to just run Flux before rustc if a flag is set. I modified Kbuild to run Flux when `FLUX=1` is set.
 
 To get specs for Rust's core from `flux_core` working, I needed a sysroot for Flux with it that matched the kernel build, which disables hardware floating point operations. This is a bit of a chore, so here's a little script to do it:
 
